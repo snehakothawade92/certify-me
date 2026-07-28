@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Certify Me - HTML5 Luxury Certificate Styling (CSS3)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold-primary: #d4af37;
+    --gold-dark: #aa7c11;
+    --gold-light: #f9f1d8;
+    --navy-primary: #0a192f;
+    --navy-deep: #030c1a;
+    --border-gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa7c11 100%);
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.certificate-body {
+    background-color: #0f172a;
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Action Control Toolbar (Screen Only) */
+.cert-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(12px);
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-cert-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-cert-primary {
+    background: linear-gradient(135deg, #d4af37, #aa7c11);
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.btn-cert-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.5);
+}
+
+.btn-cert-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-cert-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Landscape A4 Canvas Container */
+.certificate-container {
+    width: 1050px;
+    height: 742px; /* Standard 1.414 A4 Aspect Ratio */
+    background: #ffffff;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Luxury Guilloche Outer Border */
+.cert-outer-border {
+    width: 100%;
+    height: 100%;
+    border: 12px solid transparent;
+    border-image: var(--border-gold) 30 stretch;
+    padding: 16px;
+    position: relative;
+    background: radial-gradient(circle at center, #ffffff 0%, #faf8f3 100%);
+}
+
+.cert-inner-border {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #d4af37;
+    padding: 30px 45px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Corner Vector Decorations */
+.corner-svg {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+}
+.corner-tl { top: 6px; left: 6px; }
+.corner-tr { top: 6px; right: 6px; transform: rotate(90deg); }
+.corner-bl { bottom: 6px; left: 6px; transform: rotate(-90deg); }
+.corner-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
+
+/* Header Section */
+.cert-header {
+    text-align: center;
+    position: relative;
+}
+
+.cert-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.cert-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--navy-primary);
+    text-transform: uppercase;
+}
+
+.cert-title {
+    font-family: 'Cinzel', serif;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #1e293b;
+    text-transform: uppercase;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #0a192f 0%, #aa7c11 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cert-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* Body Content Section */
+.cert-body {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.cert-presented-to {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.recipient-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    color: var(--navy-primary);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.cert-line {
+    width: 400px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    margin: 0 auto 16px auto;
+}
+
+.cert-description {
+    font-size: 15px;
+    color: #334155;
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.course-name {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    display: block;
+    margin-top: 6px;
+    letter-spacing: 1px;
+}
+
+/* Footer & Validation Section */
+.cert-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.cert-footer-col {
+    flex: 1;
+    text-align: center;
+}
+
+.cert-footer-left {
+    text-align: left;
+}
+
+.cert-footer-right {
+    text-align: right;
+}
+
+.signature-line {
+    width: 180px;
+    border-bottom: 1.5px solid #94a3b8;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+.signature-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.signature-title {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Central Golden Seal (SVG/CSS) */
+.gold-seal-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.gold-seal-badge {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fef08a, #d4af37 60%, #854d0e);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed #ffffff;
+    position: relative;
+}
+
+.gold-seal-badge::after {
+    content: '';
+    position: absolute;
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+}
+
+.gold-seal-text {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 800;
+    color: #451a03;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* Dynamic QR Code & ID Section */
+.qr-code-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    padding: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.qr-code-box svg {
+    width: 90px;
+    height: 90px;
+}
+
+.cert-id-badge {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}

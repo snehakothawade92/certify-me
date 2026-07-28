@@ -1,0 +1,10 @@
+{
+  "name": "certify-me",
+  "version": "1.0.0",
+  "description": "Certify Me - Digital Certificate Issuance & Online Verification Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

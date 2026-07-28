@@ -1,0 +1,48 @@
+<?php
+
+/*
+ * --------------------------------------------------------------------
+ * CodeIgniter 4 CLI Spark Entry Point
+ * --------------------------------------------------------------------
+ */
+
+define('FCPATH', __DIR__ . '/public' . DIRECTORY_SEPARATOR);
+
+// Refuse to run when called from a web server
+if (PHP_SAPI !== 'cli') {
+    exit('The spark command can only be run from the command line interface.');
+}
+
+// Ensure the current directory is pointing to the project root
+chdir(__DIR__);
+
+// Load CodeIgniter 4 Paths
+require __DIR__ . '/app/Config/Paths.php';
+$paths = new Config\Paths();
+
+// Set CLI Environment
+define('ENVIRONMENT', getenv('CI_ENVIRONMENT') ?: 'development');
+
+// Launch Built-in Development Web Server if 'spark serve' is invoked
+$args = $_SERVER['argv'];
+if (isset($args[1]) && $args[1] === 'serve') {
+    $port = 8080;
+    foreach ($args as $arg) {
+        if (str_istr($arg, '--port=')) {
+            $port = (int) str_replace('--port=', '', $arg);
+        }
+    }
+    echo "======================================================\n";
+    echo " CodeIgniter 4 Development Server Started!\n";
+    echo " Listening on http://localhost:{$port}\n";
+    echo " Press Ctrl+C to stop the server.\n";
+    echo "======================================================\n\n";
+
+    // Launch PHP development server
+    passthru(PHP_BINARY . " -S localhost:{$port} -t public public/index.php");
+    exit(0);
+}
+
+// Boot CodeIgniter Console
+require rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstrap.php';
+echo "CodeIgniter 4 CLI Environment Initialized.\n";

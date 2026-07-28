@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Certify Me - Print Media Stylesheet (@media print)
+   Optimized for A4 Landscape Printing
+   ========================================================================== */
+
+@page {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        width: 297mm;
+        height: 210mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* Hide Navigation & Toolbar Elements */
+    .cert-toolbar,
+    .navbar,
+    .footer,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Standardize Printable Canvas */
+    .certificate-container {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 auto !important;
+        padding: 12mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .cert-outer-border {
+        border-width: 8mm !important;
+        background: #ffffff !important;
+    }
+
+    .cert-inner-border {
+        padding: 8mm 12mm !important;
+    }
+
+    .recipient-name {
+        font-size: 48pt !important;
+    }
+
+    .cert-title {
+        font-size: 28pt !important;
+    }
+
+    /* Ensure QR SVG renders crisp */
+    .qr-code-box svg {
+        width: 85px !important;
+        height: 85px !important;
+    }
+}
